@@ -1,43 +1,53 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Roshan Trivedi. Privileged access and identity for 14+ years. I test whether identity and AI controls hold, in public, with the mistakes left in. 130 sign-in and MFA cases, 164 AI governance cases, 67 machine identity cases, 210 approval gateway checks." src="assets/header-light.svg" width="100%">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="Roshan Trivedi. I test whether identity and AI controls hold. In public, with my wrong guesses left in. 14+ years in privileged access and identity, Bengaluru. 398 results from four labs checked against a guess written first, 29 wrong."></picture>
 
 <p align="center">
-  <a href="https://roshantrivedi.co.in/?utm_source=github&utm_medium=profile"><img alt="Website" src="https://img.shields.io/badge/website-roshantrivedi.co.in-4de2ff?style=flat-square"></a>
-  <a href="https://roshantrivedi.co.in/writing/?utm_source=github&utm_medium=profile"><img alt="Writing" src="https://img.shields.io/badge/writing-latest%20posts-8b5cf6?style=flat-square"></a>
-  <a href="https://buttondown.com/trivedi"><img alt="Newsletter" src="https://img.shields.io/badge/newsletter-lab%20updates-34d399?style=flat-square"></a>
-  <a href="https://www.linkedin.com/in/roshan-trivedi-ciam/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-roshan--trivedi--ciam-0a66c2?style=flat-square"></a>
+  <a href="https://roshantrivedi.co.in/?utm_source=github&utm_medium=profile"><img alt="Website" src="https://img.shields.io/badge/roshantrivedi.co.in-0b7fa0?style=for-the-badge"></a>
+  <a href="https://www.linkedin.com/in/roshan-trivedi-ciam/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-1f5fd0?style=for-the-badge"></a>
+  <a href="https://buttondown.com/trivedi"><img alt="Newsletter" src="https://img.shields.io/badge/Newsletter-0b7d53?style=for-the-badge"></a>
+  <a href="https://roshantrivedi.co.in/labs/cases/?utm_source=github&utm_medium=profile"><img alt="Every case" src="https://img.shields.io/badge/Every%20case-6d3fe0?style=for-the-badge"></a>
 </p>
 
-I own a credential management platform and have spent 14+ years in privileged access, credentials and non-human identity. On my own time I build small labs that check whether identity and AI controls hold when you try to break them. I write my guess down before the code, switch each control off to see if anything notices, and keep the results where my guesses were wrong.
+I own a credential management platform. On my own time I build small labs that check whether identity and AI controls hold when you try to break them. I write my guess down before the code, switch each control off to see if anything notices, and keep the results where I was wrong.
 
-## Four labs, one method
+**Next:** on 25 December, a lab on how AI agents and MCP servers get, pass and keep their tokens.
 
-| Lab | What I tested | What I found | Open |
-|---|---|---|---|
-| **Conditional access, MFA and AI agent lab** | 130 cases along the access chain: enrolment and recovery, MFA, single sign-on, conditional access rules, and how AI agents and MCP tools sign in and keep access | MFA alone does not hold: a weak link anywhere lets the attacker through. 124 cases run, 6 guesses wrong. | [Read it](https://roshantrivedi.co.in/ca-mfa-lab/?utm_source=github&utm_medium=profile) · [Run it in your browser](https://roshantrivedi.co.in/ca-mfa-lab/virtual-lab/?utm_source=github&utm_medium=profile) |
-| **AI Governance Lab** | 13 rounds, 164 cases: an agent calling an identity API, HR-driven joiners and leavers, an assistant reading company documents, delegation and keys | Telling a model "do not reveal this" changed nothing. Checking live permissions before fetching held. My own checker lied once, and I kept the file. | [Code](https://github.com/trivediroshan1-ui/ai-governance-lab) · [Read it](https://roshantrivedi.co.in/ai-governance-lab/?utm_source=github&utm_medium=profile) |
-| **Machine identity lab** | 67 cases on service accounts, API keys, CI tokens, break-glass accounts and AI tools with their own logins | 57 guesses matched and 10 were wrong. In 20 cases a control sat there and nothing noticed it was off. | [Read it](https://roshantrivedi.co.in/nhi-lab/?utm_source=github&utm_medium=profile) · [The book on the web](https://roshantrivedi.co.in/nhi-lab/book/?utm_source=github&utm_medium=profile) |
-| **MCP approval gateway** | A gateway that holds risky AI agent tool calls for a person, ties each approval to one exact request and logs every decision in a hash chain. 210 scripted checks. | The gate held against changed and reused requests. The weak point was me: I approved 40 production deploys in under half a second, with the same reason each time. | [Code](https://github.com/trivediroshan1-ui/mcp-human-approval-gateway) · [Read it](https://roshantrivedi.co.in/mcp-lab/?utm_source=github&utm_medium=profile) |
+## Five labs, one method
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
-  <img alt="Every lab case as one mark, in order, for the sign-in and MFA, machine identity and AI governance labs. Tall red marks are the cases where my written guess was wrong; the counts for each lab are in the table above. The MCP lab recorded no guesses, so it is not drawn." src="assets/results-light.svg" width="100%">
-</picture>
+<a href="https://roshantrivedi.co.in/pam-lab/?utm_source=github&utm_medium=profile"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-pam-dark.svg"><img src="assets/lab-pam-light.svg" width="100%" alt="Privileged access lab. 43 results, 10 wrong guesses. One default, fail open, gave six people admin with no check during an outage. Closing it stopped that."></picture></a>
 
-Every case from all four labs is in [one filterable list](https://roshantrivedi.co.in/labs/cases/?utm_source=github&utm_medium=profile), and the whole site is [searchable](https://roshantrivedi.co.in/search/?utm_source=github&utm_medium=profile).
+60 guesses in all, 47 held; the case list groups them into 43 results. Rule models, real open-source software and two AI approvers. [Read it](https://roshantrivedi.co.in/pam-lab/?utm_source=github&utm_medium=profile) · [Code and logs](https://github.com/trivediroshan1-ui/trivediroshan1-ui.github.io/tree/main/pam-lab/evidence) · [Free book](https://roshantrivedi.co.in/pam-lab/book/?utm_source=github&utm_medium=profile)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/lab-method-dark.svg">
-  <img alt="How every case in the lab is tested: write the guess, hash and commit it, run the cases, switch one control off, check whether a case notices, keep every file." src="assets/lab-method-light.svg" width="100%">
-</picture>
+<a href="https://roshantrivedi.co.in/ca-mfa-lab/?utm_source=github&utm_medium=profile"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-ca-dark.svg"><img src="assets/lab-ca-light.svg" width="100%" alt="Sign-in, MFA and AI agent lab. 130 cases, 6 wrong guesses. MFA alone doesn't hold: one weak link, before or after sign-in, lets the attacker through."></picture></a>
 
-<table>
-<tr>
-<td valign="top" width="50%">
+124 of the 130 cases were run. [Read it](https://roshantrivedi.co.in/ca-mfa-lab/?utm_source=github&utm_medium=profile) · [Run it in your browser](https://roshantrivedi.co.in/ca-mfa-lab/virtual-lab/?utm_source=github&utm_medium=profile)
 
-### Latest writing
+<a href="https://roshantrivedi.co.in/nhi-lab/?utm_source=github&utm_medium=profile"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-nhi-dark.svg"><img src="assets/lab-nhi-light.svg" width="100%" alt="Machine identity lab. 67 cases, 10 wrong guesses. In 20 cases a control was switched off and nothing noticed."></picture></a>
+
+Service accounts, API keys, CI tokens, break-glass accounts and AI tools with their own logins. [Read it](https://roshantrivedi.co.in/nhi-lab/?utm_source=github&utm_medium=profile) · [Book on the web](https://roshantrivedi.co.in/nhi-lab/book/?utm_source=github&utm_medium=profile)
+
+<a href="https://github.com/trivediroshan1-ui/ai-governance-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-agl-dark.svg"><img src="assets/lab-agl-light.svg" width="100%" alt="AI governance lab. 164 cases, 3 wrong guesses. Telling a model do not reveal this changed nothing. Checking live permissions first worked."></picture></a>
+
+13 rounds. My own checker lied once, and I kept the file. [Code](https://github.com/trivediroshan1-ui/ai-governance-lab) · [Read it](https://roshantrivedi.co.in/ai-governance-lab/?utm_source=github&utm_medium=profile)
+
+<a href="https://github.com/trivediroshan1-ui/mcp-human-approval-gateway"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-mcp-dark.svg"><img src="assets/lab-mcp-light.svg" width="100%" alt="MCP approval gateway. 81 use cases, 210 scripted checks. The gate held. I was the weak point: 40 production deploys approved in under half a second."></picture></a>
+
+Holds risky AI agent tool calls for a person and ties each approval to one exact request. [Code](https://github.com/trivediroshan1-ui/mcp-human-approval-gateway) · [Demo](https://trivediroshan1-ui.github.io/mcp-human-approval-gateway/) · [Read it](https://roshantrivedi.co.in/mcp-lab/?utm_source=github&utm_medium=profile)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-method-dark.svg"><img src="assets/lab-method-light.svg" width="100%" alt="How every case is tested: guess before any code, lock it with a hash, run it, switch one control off, compare to see whether anything noticed, and publish with the mistakes included."></picture>
+
+## Five free books
+
+<p align="center">
+  <a href="https://roshantrivedi.co.in/pam-lab/book/?utm_source=github&utm_medium=profile"><img src="assets/books/pam.webp" width="18%" alt="Privilege Is Power, 110 pages"></a>
+  <a href="https://roshantrivedi.co.in/ca-mfa-lab/ca-mfa-lab-book.pdf"><img src="assets/books/ca.webp" width="18%" alt="Who Signs In?, 72 pages"></a>
+  <a href="https://roshantrivedi.co.in/nhi-lab/book/?utm_source=github&utm_medium=profile"><img src="assets/books/nhi.webp" width="18%" alt="Machine Identities, Tested in Public, 83 pages"></a>
+  <a href="https://roshantrivedi.co.in/assets/ai-governance-lab-book.pdf"><img src="assets/books/agl.webp" width="18%" alt="Does AI Governance Hold?, 71 pages"></a>
+  <a href="https://roshantrivedi.co.in/book/?utm_source=github&utm_medium=profile"><img src="assets/books/approved.webp" width="18%" alt="Who Approved That?, 138 pages"></a>
+</p>
+
+[Privilege Is Power](https://roshantrivedi.co.in/pam-lab/book/?utm_source=github&utm_medium=profile), 110 pages · [Who Signs In?](https://roshantrivedi.co.in/ca-mfa-lab/ca-mfa-lab-book.pdf), 72 pages · [Machine Identities, Tested in Public](https://roshantrivedi.co.in/nhi-lab/book/?utm_source=github&utm_medium=profile), 83 pages · [Does AI Governance Hold?](https://roshantrivedi.co.in/assets/ai-governance-lab-book.pdf), 71 pages · [Who Approved That?](https://roshantrivedi.co.in/book/?utm_source=github&utm_medium=profile), 138 pages. There's also a [76-page follow-up](https://roshantrivedi.co.in/assets/ai-governance-lab-addendum.pdf) to the AI governance book.
+
+## Latest writing
 
 <!-- writing:start -->
 - [Privilege Is Power. After a Decade in PAM, I Tested Where It Breaks](https://roshantrivedi.co.in/writing/privilege-is-power-pam-lab/?utm_source=github&utm_medium=profile)<br><sub>29 Nov 2026</sub>
@@ -49,34 +59,17 @@ Every case from all four labs is in [one filterable list](https://roshantrivedi.
 
 <sub>Refreshed daily from the site's feed.</sub>
 
-</td>
-<td valign="top" width="50%">
-
-### Free to read
-
-- **Who signs in?** The conditional access, MFA and AI agent lab, 72 pages. [PDF](https://roshantrivedi.co.in/ca-mfa-lab/ca-mfa-lab-book.pdf)
-- **Machine identities, tested in public.** 83 pages. [Read on the web](https://roshantrivedi.co.in/nhi-lab/book/?utm_source=github&utm_medium=profile) · [PDF](https://roshantrivedi.co.in/nhi-lab/nhi-lab-book.pdf)
-- **Does AI Governance Hold?** 71 pages. [PDF](https://roshantrivedi.co.in/assets/ai-governance-lab-book.pdf)
-- **Rounds five to thirteen.** 76 pages. [PDF](https://roshantrivedi.co.in/assets/ai-governance-lab-addendum.pdf)
-- **Who Approved That?** The MCP lab as a book, 138 pages. [Read](https://roshantrivedi.co.in/book/?utm_source=github&utm_medium=profile)
-
-### Also on the site
+## Also on the site
 
 - [22 case studies](https://roshantrivedi.co.in/case-studies/?utm_source=github&utm_medium=profile) on privileged access, credentials and agent identity
-- [Credential tiering self-check](https://roshantrivedi.co.in/tools/tier-check/?utm_source=github&utm_medium=profile): where would one stolen credential stop? Three minutes, runs in your browser.
+- [Credential tiering self-check](https://roshantrivedi.co.in/tools/tier-check/?utm_source=github&utm_medium=profile): where would one stolen credential stop? Three minutes, in your browser
 - [Talks and workshops](https://roshantrivedi.co.in/speaking/?utm_source=github&utm_medium=profile) built on the labs
-- [The library](https://roshantrivedi.co.in/library/?utm_source=github&utm_medium=profile): every page, by subject
+- [Search](https://roshantrivedi.co.in/search/?utm_source=github&utm_medium=profile) or browse [the library](https://roshantrivedi.co.in/library/?utm_source=github&utm_medium=profile): every page, by subject
 
-</td>
-</tr>
-</table>
-
-## What I work on
-
-Privileged access (PAM) · identity governance (IAM, IGA) · sign-in, MFA and conditional access · non-human identity and secrets · AI agents and MCP security · audit and control mapping against NIST 800-53, ISO 27001, PCI DSS and HIPAA.
+**What I work on:** privileged access (PAM), identity governance (IAM, IGA), sign-in and conditional access, non-human identity and secrets, AI agents and MCP security, and control mapping against NIST 800-53, ISO 27001, PCI DSS and HIPAA.
 
 ## Limits
 
-Small models I wrote, made-up data and no real tenant yet. I wrote both the guesses and the code, so the cases that matter most are the ones other people add. If you see a weak test, [propose a case](https://github.com/trivediroshan1-ui/ai-governance-lab/issues/new/choose).
+Mostly small models I wrote, on made-up data. The privileged access lab also ran on real open-source software. Nothing has run in a real company's systems. I wrote both the guesses and the code, so the cases that matter most are the ones other people add. If you see a weak test, [propose a case](https://github.com/trivediroshan1-ui/ai-governance-lab/issues/new/choose).
 
-<sub>All data in these labs is made up. Nothing here relates to any employer or real company.</sub>
+<sub>All data in these labs is made up. Nothing here relates to any employer or real company. Pictures are drawn by <a href="scripts/make_art.py">scripts/make_art.py</a> from the public case data, in DM Sans (SIL Open Font License).</sub>
