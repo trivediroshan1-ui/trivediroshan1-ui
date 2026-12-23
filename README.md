@@ -11,6 +11,12 @@ I own a credential management platform. On my own time I build small labs that c
 
 **Next:** on 25 December, a lab on how AI agents and MCP servers get, pass and keep their tokens.
 
+## Ask the vault for access
+
+<a href="https://roshantrivedi.co.in/?utm_source=github&utm_medium=profile#st-door"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/vault-night-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/vault-day-still.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/vault-night.webp"><img src="assets/vault-day.webp" width="100%" alt="A vault door in a 3D city, with a clock beside it. Just looking is refused and the door flashes red. Patch a server opens the door for 15 minutes, then it shuts."></picture></a>
+
+My home page has a clock shaped like a vault door. Pick a task and the vault opens for the minutes that task needs, then shuts by itself. "Just looking" is refused. An admin account that is always on is open 1,440 minutes a day. [Try it](https://roshantrivedi.co.in/?utm_source=github&utm_medium=profile#st-door)
+
 ## Five labs, one method
 
 <a href="https://roshantrivedi.co.in/pam-lab/?utm_source=github&utm_medium=profile"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-pam-dark.svg"><img src="assets/lab-pam-light.svg" width="100%" alt="Privileged access lab. 43 results, 10 wrong guesses. One default, fail open, gave six people admin with no check during an outage. Closing it stopped that."></picture></a>
