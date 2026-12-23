@@ -2,7 +2,7 @@
 Marks come from the site's case catalogue, so a picture can't disagree with the results.
 Needs only the standard library. Text is drawn as DM Sans outlines (SIL Open Font License), because GitHub
 doesn't load web fonts inside pictures. Every picture has a text description, and the README repeats the facts in words."""
-import json, os, sys, urllib.request
+import json, math, os, sys, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.environ.get("CATALOGUE", "https://roshantrivedi.co.in/data/catalogue.json")
 F = json.load(open(os.path.join(ROOT, "scripts", "dmsans-glyphs.json"), encoding="utf-8"))
@@ -11,9 +11,9 @@ THEMES = {
     "light": dict(bg="#f7f9ff", card="#ffffff", line="#d5dcec", ink="#0b1230", sub="#465272", ok=".55", red="#d6304c", cyan="#0a86a6", violet="#6d3fe0", green="#0b7d53", amber="#a5650c", blue="#1f5fd0"),
 }
 LABS = [  # key in the catalogue, file, title, what it found, colour, icon
-    ("pam", "pam", "Privileged access lab", "One default, \"fail open\", gave six people admin with no check during an outage. Closing it stopped that.", "blue",
+    ("pam", "pam", "Privileged access lab", "One default, \"fail open\", gave six people admin with no check during an outage. Closing it stopped that.", "amber",
      '<circle cx="22" cy="32" r="13"/><path d="M35 32h23M50 32v9M58 32v7"/>'),
-    ("ca", "ca", "Sign-in, MFA and AI agent lab", "MFA alone doesn't hold. One weak link, before or after sign-in, lets the attacker through.", "amber",
+    ("ca", "ca", "Sign-in, MFA and AI agent lab", "MFA alone doesn't hold. One weak link, before or after sign-in, lets the attacker through.", "blue",
      '<path d="M32 6c9 6 17 7 22 7 0 22-7 36-22 45C17 49 10 35 10 13c5 0 13-1 22-7z"/><path d="M22 32l8 8 13-15"/>'),
     ("nhi", "nhi", "Machine identity lab", "In 20 cases a control was switched off and nothing noticed.", "green",
      '<rect x="12" y="20" width="40" height="32" rx="8"/><path d="M32 20V9M4 32v10M60 32v10M25 43h14"/><circle cx="24" cy="33" r="2.6"/><circle cx="40" cy="33" r="2.6"/>'),
@@ -50,20 +50,44 @@ def frame(w, h, title, desc, style, body, c, r=22):
             f'<rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="{r}" fill="{c["bg"]}" stroke="{c["line"]}" stroke-width="1.5"/>{body}</svg>\n')
 esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
 
-def field(rows, c, x0, y0, w, cols, gap):
-    """One dot per result, lab by lab. A ring marks a wrong guess."""
-    p = w / cols; o = []
-    for i, (lab, guess) in enumerate(rows):
-        col, row = divmod(i, gap)
-        x, y = x0 + p * (col + .5), y0 + p * (row + .5)
-        hue = c[next(l[4] for l in LABS if l[0] == lab)]
-        if guess == "Guess was wrong":
-            o.append(f'<g class="w" style="animation-delay:{1.2 + col * .03:.2f}s"><circle cx="{x:.1f}" cy="{y:.1f}" r="{p*.47:.1f}" fill="{c["red"]}"/></g>')
-        else:
-            o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{p*.25:.1f}" fill="{hue}" fill-opacity="{c["ok"]}"/>')
-    return "".join(o)
+def mix(a, b, k):
+    """k of colour a, the rest colour b."""
+    p = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x * k + y * (1 - k)):02x}" for x, y in zip(p(a), p(b)))
+
+def board(rows, c, cx, cy, scale, cols=40, yaw=-7, tilt=44, eye=1500, pin=5, tower=44):
+    """The results board from the website: one pin per result, and a red tower where the guess was wrong.
+    Same idea and projection as scripts/board3d.py in the website repository, on a wider board."""
+    n = len(rows); deep = -(-n // cols); P = 20; A, T = math.radians(yaw), math.radians(tilt)
+    def at(x, y, z):
+        u, v = x * math.cos(A) + z * math.sin(A), -x * math.sin(A) + z * math.cos(A)
+        k = eye / (eye - v * math.cos(T) - y * math.sin(T)) * scale
+        return cx + u * k, cy + (v * math.sin(T) - y * math.cos(T)) * k, k
+    spot = lambda i: ((i % cols - (cols - 1) / 2) * P, (i // cols - (deep - 1) / 2) * P)
+    ln = lambda a, b, dx=0: f"M{a[0]+dx:.1f} {a[1]:.1f}L{b[0]+dx:.1f} {b[1]:.1f}"
+    black, white = "#000000", "#ffffff"; dark = c["bg"] == "#05061a"; hx, hz = cols * P / 2 + 6, deep * P / 2 + 6
+    face = lambda drop: "M" + "L".join("%.1f %.1f" % at(x, -drop, z)[:2] for x, z in ((-hx, -hz), (hx, -hz), (hx, hz), (-hx, hz))) + "Z"
+    side = mix(c["violet"], black, .42) if dark else mix(c["violet"], white, .5); top = mix(c["violet"], c["bg"] if dark else white, .14 if dark else .16)
+    o = [f'<path d="{face(14)}" fill="{side}"/><path d="{face(0)}" fill="{top}" stroke="{c["violet"]}" stroke-opacity=".45"/>']
+    bad = [i for i, r in enumerate(rows) if r[1] == "Guess was wrong"]
+    shade = "".join(ln(at(spot(i)[0], 0, spot(i)[1]), at(min(spot(i)[0] + 28, cols * P / 2), 0, spot(i)[1] + 8)) for i in bad)
+    o.append(f'<path d="{shade}" stroke="#000" stroke-width="{8*scale:.1f}" stroke-opacity="{.3 if dark else .13}"/>')
+    red = c["red"]
+    for r in range(deep):
+        mine = range(r * cols, min(n, (r + 1) * cols)); k = at(0, 0, spot(r * cols)[1])[2]
+        for lab in dict.fromkeys(rows[i][0] for i in mine):
+            hue = c[next(l[4] for l in LABS if l[0] == lab)]; body = cap = ""
+            for i in mine:
+                if rows[i][0] != lab or i in bad: continue
+                x, z = spot(i); a, b = at(x, 0, z), at(x, pin, z); body += ln(a, b); cap += f"M{b[0]:.1f} {b[1]:.1f}h0"
+            if body: o.append(f'<path d="{body}" stroke="{mix(hue, black, .5)}" stroke-width="{9.5*k:.1f}"/><path d="{cap}" stroke="{hue}" stroke-width="{8*k:.1f}"/>')
+        for i in mine:
+            if i not in bad: continue
+            x, z = spot(i); a, b = at(x, 0, z), at(x, tower, z)
+            o.append(f'<g class="w" style="animation-delay:{.6 + (i % cols) * .03:.2f}s"><path d="{ln(a, b)}" stroke="{mix(red, black, .62)}" stroke-width="{13*k:.1f}"/><path d="{ln(a, b, -3.4*k)}" stroke="{mix(red, white, .88)}" stroke-width="{3*k:.1f}" stroke-opacity=".55"/><path d="M{b[0]:.1f} {b[1]:.1f}h0" stroke="{mix(red, white, .9)}" stroke-width="{12*k:.1f}"/></g>')
+    return f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{"".join(o)}</g>'
 # Everything is visible from the first frame; only the wrong guesses move, once, so nothing depends on the animation.
-SWEEP = '.w{transform-box:fill-box;transform-origin:50% 100%;animation:p .8s ease-out}@keyframes p{0%,100%{transform:scale(1)}45%{transform:scale(1.35)}}'
+SWEEP = '.w{transform-box:fill-box;transform-origin:50% 100%;animation:p .8s ease-out}@keyframes p{0%,100%{transform:scale(1)}45%{transform:scale(1,1.3)}}'
 
 def results(cases):
     order = [l[0] for l in LABS]
@@ -71,20 +95,18 @@ def results(cases):
     return sorted(rows, key=lambda r: order.index(r[0]))          # stable: keeps each lab's own order
 
 def header(cases, c, site=False):
-    rows = results(cases); wrong = sum(g == "Guess was wrong" for _, g in rows); rr = 7; cols = -(-len(rows) // rr)
+    rows = results(cases); wrong = sum(g == "Guess was wrong" for _, g in rows); 
     b = []
     if site:
         b += [text("roshantrivedi.co.in", 40, 62, 24, c["cyan"], "b"), text("Identity security,", 40, 122, 56, c["ink"], "b"), text("tested in public.", 40, 180, 56, c["ink"], "b"), text("Five labs, five free books, 22 case studies.", 40, 222, 23, c["sub"])]
     else:
         b += [text("Roshan Trivedi", 40, 84, 60, c["ink"], "b"), text("I test whether identity and AI controls hold.", 40, 132, 27, c["ink"], "b"), text("In public, with my wrong guesses left in.", 40, 166, 27, c["cyan"], "b"),
               text("14+ years in privileged access and identity. Bengaluru.", 40, 207, 22, c["sub"])]
-    y = 250; w = 720; p = w / cols
-    b.append(f'<g class="f">{field(rows, c, 40, y, w, cols, rr)}</g>')
-    yb = y + p * rr + 40
+    b.append(board(rows, c, 402, 352, .855)); yb = 494
     x = 40
     b.append(text(f"{len(rows)} results against a guess written first.", x, yb, 22, c["sub"])); x += width(f"{len(rows)} results against a guess written first.", 22) + 12
     b.append(text(f"{wrong} wrong.", x, yb, 22, c["red"], "b"))
-    d = f"{len(rows)} results from four labs, one dot each, checked against a guess written first. {wrong} guesses were wrong and are drawn as larger red dots."
+    d = f"{len(rows)} results from four labs, one pin each on a tilted board, checked against a guess written first. {wrong} guesses were wrong and stand up as red towers."
     return frame(800, round(yb + 30), "roshantrivedi.co.in" if site else "Roshan Trivedi", ("Identity security, tested in public. " if site else "I test whether identity and AI controls hold, in public, with my wrong guesses left in. ") + d, SWEEP, "".join(b), c, 24)
 
 def card(lab, cases, c):
