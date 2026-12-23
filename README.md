@@ -19,6 +19,16 @@ My home page has a clock shaped like a vault door. Pick a task and the vault ope
 
 ## Five labs, one method
 
+<p align="center">
+  <a href="https://github.com/trivediroshan1-ui/trivediroshan1-ui.github.io/blob/main/models/gate.stl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/models/gate-still.webp"><img src="assets/models/gate.webp" width="18%" alt="The gate: who are you? Turn the 3D model"></picture></a>
+  <a href="https://github.com/trivediroshan1-ui/trivediroshan1-ui.github.io/blob/main/models/machines.stl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/models/machines-still.webp"><img src="assets/models/machines.webp" width="18%" alt="The machines: service accounts, keys and tokens. Turn the 3D model"></picture></a>
+  <a href="https://github.com/trivediroshan1-ui/trivediroshan1-ui.github.io/blob/main/models/vault-door.stl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/models/vault-door-still.webp"><img src="assets/models/vault-door.webp" width="18%" alt="The vault door: privileged access. Turn the 3D model"></picture></a>
+  <a href="https://github.com/trivediroshan1-ui/trivediroshan1-ui.github.io/blob/main/models/approval.stl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/models/approval-still.webp"><img src="assets/models/approval.webp" width="18%" alt="The crossing: a person says yes to an AI agent. Turn the 3D model"></picture></a>
+  <a href="https://github.com/trivediroshan1-ui/trivediroshan1-ui.github.io/blob/main/models/ring.stl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/models/ring-still.webp"><img src="assets/models/ring.webp" width="18%" alt="The ring: governance. Turn the 3D model"></picture></a>
+</p>
+
+One shape for each lab, and each is a real 3D model. Click one and turn it with your finger or your mouse. [All nine models](https://github.com/trivediroshan1-ui/trivediroshan1-ui.github.io/tree/main/models), with the whole city and a board of my 398 results.
+
 <a href="https://roshantrivedi.co.in/pam-lab/?utm_source=github&utm_medium=profile"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-pam-dark.svg"><img src="assets/lab-pam-light.svg" width="100%" alt="Privileged access lab. 43 results, 10 wrong guesses. One default, fail open, gave six people admin with no check during an outage. Closing it stopped that."></picture></a>
 
 60 guesses in all, 47 held; the case list groups them into 43 results. Rule models, real open-source software and two AI approvers. [Read it](https://roshantrivedi.co.in/pam-lab/?utm_source=github&utm_medium=profile) · [Code and logs](https://github.com/trivediroshan1-ui/trivediroshan1-ui.github.io/tree/main/pam-lab/evidence) · [Free book](https://roshantrivedi.co.in/pam-lab/book/?utm_source=github&utm_medium=profile)
