@@ -66,11 +66,11 @@ Holds risky AI agent tool calls for a person and ties each approval to one exact
 ## Latest writing
 
 <!-- writing:start -->
+- [How to Give an AI Agent Access You Can Take Back](https://roshantrivedi.co.in/writing/access-you-can-take-back/?utm_source=github&utm_medium=profile)<br><sub>28 Dec 2026</sub>
+- [Who Holds the Stop Button for Your AI Agent?](https://roshantrivedi.co.in/writing/who-holds-the-stop-button/?utm_source=github&utm_medium=profile)<br><sub>28 Dec 2026</sub>
 - [The Agent That Kept Working. I Tested What Happens When the Job Is Over](https://roshantrivedi.co.in/writing/the-agent-that-kept-working/?utm_source=github&utm_medium=profile)<br><sub>27 Dec 2026</sub>
 - [Use AI. Don't Hand It the Keys](https://roshantrivedi.co.in/writing/use-ai-dont-hand-it-the-keys/?utm_source=github&utm_medium=profile)<br><sub>27 Dec 2026</sub>
 - [Privilege Is Power. After a Decade in PAM, I Tested Where It Breaks](https://roshantrivedi.co.in/writing/privilege-is-power-pam-lab/?utm_source=github&utm_medium=profile)<br><sub>29 Nov 2026</sub>
-- [Break Glass: Eight Ways to Build It, and What to Do When the Tool Is the Thing That Is Down](https://roshantrivedi.co.in/writing/break-glass-eight-ways/?utm_source=github&utm_medium=profile)<br><sub>20 Nov 2026</sub>
-- [A Break-Glass Architecture, Tested: Six Cases and One Wrong Guess About the Drill](https://roshantrivedi.co.in/writing/break-glass-architecture-tested/?utm_source=github&utm_medium=profile)<br><sub>20 Nov 2026</sub>
 <!-- writing:end -->
 
 <sub>Refreshed daily from the site's feed.</sub>
